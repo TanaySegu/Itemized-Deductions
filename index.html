@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Itemized Deductions — Tax Year 2025 · Ikshana Z Inc.</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#0B1F3A; --sky:#2F72B8; --sky-lt:#5A9AD4; --gold:#C9A84C; --gold-lt:#E2C878;
+  --cream:#F7F4EE; --white:#FFFFFF; --txt:#1A2B42; --txt-soft:#4A6080;
+  --border:#D2DCE8; --bg:#EBF0F7; --green:#1F7A52; --amber:#A05C10;
+  --tip-bg:#0D2744; --tip-border:#2F72B8;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;font-size:14px}
+
+/* HEADER */
+.hdr{background:var(--navy);padding:20px 36px;position:sticky;top:0;z-index:200;box-shadow:0 2px 20px rgba(0,0,0,.28)}
+.hdr-in{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand-name{font-family:'DM Serif Display',serif;font-size:20px;color:#fff}
+.brand-sub{font-size:10px;color:var(--sky-lt);letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-top:2px}
+.prog-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.prog-label{font-size:11px;color:var(--sky-lt)}
+.prog-bar{width:190px;height:4px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--sky),var(--gold));width:0%;transition:width .4s ease}
+
+/* LAYOUT */
+.main{max-width:980px;margin:0 auto;padding:32px 20px 100px}
+
+/* INTRO */
+.intro{background:var(--navy);border-radius:14px;padding:36px 42px;margin-bottom:24px;position:relative;overflow:hidden}
+.intro::before{content:'';position:absolute;top:-70px;right:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(47,114,184,.2) 0%,transparent 70%)}
+.intro::after{content:'';position:absolute;bottom:-50px;left:28%;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.1) 0%,transparent 70%)}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;position:relative}
+.badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 11px;border-radius:20px}
+.badge-yr{background:var(--gold);color:var(--navy)}
+.badge-law{background:rgba(47,114,184,.25);color:var(--sky-lt);border:1px solid rgba(47,114,184,.4)}
+.intro h1{font-family:'DM Serif Display',serif;font-size:30px;color:#fff;line-height:1.2;margin-bottom:10px;position:relative}
+.intro p{font-size:13px;color:rgba(255,255,255,.62);line-height:1.75;max-width:640px;position:relative}
+.intro p strong{color:var(--gold-lt);font-weight:600}
+
+/* LAW BANNER */
+.law-banner{background:linear-gradient(135deg,#0D2F52,#183D66);border:1px solid rgba(47,114,184,.3);border-radius:12px;padding:18px 22px;margin-bottom:24px}
+.law-banner h3{font-size:11px;font-weight:700;color:var(--sky-lt);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:10px}
+.law-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.law-list li{font-size:12.5px;color:rgba(255,255,255,.68);padding-left:16px;position:relative;line-height:1.5}
+.law-list li::before{content:'→';position:absolute;left:0;color:var(--gold);font-size:11px;top:1px}
+.law-list li strong{color:rgba(255,255,255,.9)}
+
+/* SECTION LABEL */
+.sec-label{font-size:10.5px;color:var(--txt-soft);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+
+/* CLIENT BLOCK */
+.client-block{background:var(--white);border-radius:12px;padding:26px 30px;margin-bottom:20px;border:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.client-block .full{grid-column:1/-1}
+
+/* SECTION CARDS */
+.sec-card{background:var(--white);border-radius:12px;margin-bottom:12px;border:1px solid var(--border);overflow:hidden;transition:box-shadow .2s}
+.sec-card:hover{box-shadow:0 3px 16px rgba(11,31,58,.07)}
+.sec-card.open{box-shadow:0 4px 24px rgba(11,31,58,.1);border-color:#bed0e4}
+.sec-hdr{display:flex;align-items:center;gap:14px;padding:18px 24px;cursor:pointer;user-select:none;transition:background .15s}
+.sec-hdr:hover{background:var(--cream)}
+
+/* Clean letter icons — no emojis */
+.sec-ico{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'DM Serif Display',serif;font-size:16px;color:#fff;font-style:italic}
+
+.sec-meta{flex:1;min-width:0}
+.sec-title{font-family:'DM Serif Display',serif;font-size:16px;color:var(--navy);margin-bottom:2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sec-desc{font-size:11.5px;color:var(--txt-soft)}
+.tag{font-family:'DM Sans',sans-serif;font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:20px;letter-spacing:.5px}
+.tag-new{background:var(--green);color:#fff}
+.tag-upd{background:var(--sky);color:#fff}
+
+.sec-dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:background .3s;flex-shrink:0}
+.sec-dot.done{background:var(--green)}
+.chevron{font-size:11px;color:var(--txt-soft);transition:transform .25s;flex-shrink:0;margin-left:4px}
+.sec-card.open .chevron{transform:rotate(180deg)}
+
+.sec-body{display:none;padding:0 24px 26px;border-top:1px solid var(--border)}
+.sec-body.vis{display:block}
+
+/* ALERTS */
+.alert{border-radius:8px;padding:11px 15px;font-size:12.5px;line-height:1.65;margin:14px 0 20px}
+.alert-info{background:#EDF4FF;border-left:3px solid var(--sky);color:#1e3558}
+.alert-warn{background:#FFFAEB;border-left:3px solid var(--gold);color:#6b4200}
+.alert-new{background:#EDFAF4;border-left:3px solid var(--green);color:#0a3d25}
+.alert strong{font-weight:700}
+
+/* GROUPS */
+.qgroup{margin-bottom:22px}
+.qgroup-title{font-size:10.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--sky);margin-bottom:12px;padding-bottom:5px;border-bottom:1px solid var(--border)}
+
+/* FIELDS */
+.field{margin-bottom:13px;position:relative}
+.field label{display:block;font-size:13px;font-weight:500;color:var(--txt);margin-bottom:5px}
+.field label .req{color:var(--sky);margin-left:1px}
+
+/* Input base */
+.field input[type=text],
+.field input[type=number],
+.field select,
+.field textarea{
+  width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;
+  font-family:'DM Sans',sans-serif;font-size:13.5px;color:var(--txt);background:var(--white);
+  outline:none;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(47,114,184,.12)}
+.field textarea{resize:vertical;min-height:74px}
+.field select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%234A6080' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;padding-right:32px
+}
+
+/* Dollar wrapper — reliable, no flex on pseudo-element */
+.dw{position:relative;display:block}
+.dw::before{
+  content:'$';
+  position:absolute;left:11px;top:50%;transform:translateY(-50%);
+  color:var(--txt-soft);font-size:13px;line-height:1;
+  pointer-events:none;z-index:1;
+}
+.dw input[type=number]{padding-left:26px !important}
+
+/* Grid rows */
+.row{display:grid;gap:14px}
+.c2{grid-template-columns:1fr 1fr}
+.c3{grid-template-columns:1fr 1fr 1fr}
+
+/* RADIO / CHECK */
+.rg,.cg{display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.rg.inline,.cg.inline{flex-direction:row;flex-wrap:wrap;gap:7px}
+.ri,.ci{display:flex;align-items:flex-start;gap:9px;padding:8px 13px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;transition:border-color .15s,background .15s;font-size:13px}
+.ri:hover,.ci:hover{border-color:var(--sky);background:#f0f6ff}
+.ri.sel,.ci.sel{border-color:var(--sky);background:#EDF4FF}
+.ri input,.ci input{margin-top:2px;accent-color:var(--sky);flex-shrink:0}
+.ibody{display:flex;flex-direction:column;gap:2px}
+.ilabel{font-weight:500;color:var(--txt)}
+.isub{font-size:11px;color:var(--txt-soft);line-height:1.4}
+
+/* CONDITIONAL */
+.cond{display:none}
+.cond.vis{display:block;margin-top:10px;padding:15px 17px;background:var(--cream);border-radius:8px;border:1px solid var(--border)}
+
+/* TOOLTIP PANEL — bottom drawer */
+.tip-panel{
+  position:fixed;bottom:0;left:0;right:0;z-index:400;
+  background:var(--tip-bg);border-top:2px solid var(--tip-border);
+  padding:14px 24px 22px;
+  transform:translateY(100%);transition:transform .28s cubic-bezier(.4,0,.2,1);
+  max-height:40vh;overflow-y:auto;
+}
+.tip-panel.show{transform:translateY(0)}
+.tip-inner{max-width:980px;margin:0 auto;display:flex;align-items:flex-start;gap:16px}
+.tip-icon{width:30px;height:30px;border-radius:50%;background:var(--sky);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-family:'DM Serif Display',serif;font-size:15px;color:#fff;font-style:italic}
+.tip-content{flex:1;min-width:0}
+.tip-title{font-size:11.5px;font-weight:700;color:var(--sky-lt);letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px}
+.tip-text{font-size:13px;color:rgba(255,255,255,.78);line-height:1.65}
+.tip-text strong{color:rgba(255,255,255,.95)}
+.tip-close{background:none;border:none;color:rgba(255,255,255,.45);font-size:20px;cursor:pointer;padding:2px 8px;line-height:1;flex-shrink:0;transition:color .15s}
+.tip-close:hover{color:#fff}
+
+/* SUMMARY */
+.sum-card{background:var(--navy);border-radius:14px;padding:30px 36px;margin-top:24px;color:#fff}
+.sum-card h2{font-family:'DM Serif Display',serif;font-size:21px;margin-bottom:18px}
+.sum-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:11px;margin-bottom:22px}
+.sum-item{background:rgba(255,255,255,.08);border-radius:9px;padding:13px 15px;border:1px solid rgba(255,255,255,.1)}
+.sl{font-size:10.5px;color:var(--sky-lt);margin-bottom:4px}
+.sv{font-size:19px;font-weight:600;color:#fff}
+.sv.gold{color:var(--gold-lt)}
+.sv.ref{color:var(--sky-lt);font-size:15px}
+.sum-note{font-size:11.5px;color:rgba(255,255,255,.4);line-height:1.65;margin-top:16px}
+
+/* BUTTONS */
+.act-bar{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.btn{padding:10px 24px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .15s}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:var(--gold-lt);transform:translateY(-1px);box-shadow:0 4px 14px rgba(201,168,76,.38)}
+.btn-pri{background:var(--sky);color:#fff}
+.btn-pri:hover{background:#235d9a;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--sky-lt);border:1.5px solid rgba(255,255,255,.2)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+
+/* FOOTER */
+.footer{text-align:center;padding:26px 20px;font-size:11.5px;color:var(--txt-soft);border-top:1px solid var(--border);margin-top:50px}
+.footer a{color:var(--sky);text-decoration:none}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  .hdr{padding:16px 18px}.main{padding:18px 14px 80px}
+  .intro{padding:24px 20px}.client-block{grid-template-columns:1fr;padding:20px}
+  .c2,.c3{grid-template-columns:1fr}.sec-hdr{padding:15px 18px}.sec-body{padding:0 18px 22px}
+  .sum-card{padding:22px 18px}.prog-bar{width:120px}
+  .tip-panel{padding:12px 16px 20px}
+}
+@media print{
+  .hdr,.act-bar,.btn,.tip-panel{display:none!important}
+  .sec-body{display:block!important}.sec-card{box-shadow:none!important;break-inside:avoid}
+  .chevron{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- TOOLTIP DRAWER -->
+<div class="tip-panel" id="tipPanel">
+  <div class="tip-inner">
+    <div class="tip-icon">i</div>
+    <div class="tip-content">
+      <div class="tip-title" id="tipTitle">Field Guide</div>
+      <div class="tip-text"  id="tipText"></div>
+    </div>
+    <button class="tip-close" onclick="closeTip()">&#x2715;</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-in">
+    <div>
+      <div class="brand-name">Ikshana Z Inc.</div>
+      <div class="brand-sub">Tax &middot; Advisory &middot; Compliance</div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-label">Completion: <span id="pct">0%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="prog"></div></div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+<!-- INTRO -->
+<div class="intro">
+  <div class="badge-row">
+    <span class="badge badge-yr">Tax Year 2025 &middot; Filed in 2026</span>
+    <span class="badge badge-law">Updated for New Tax Law</span>
+  </div>
+  <h1>Itemized Deductions<br>Questionnaire</h1>
+  <p>Please complete this for the period <strong>January 1 – December 31, 2025</strong>. Major new tax legislation was signed in July 2025 — including a much higher cap on state and local tax deductions, a brand-new car loan interest deduction, and permanent removal of certain deductions. All changes are reflected below. <strong>Click or tap any field to see a plain-English explanation</strong> of what is being asked and what qualifies.</p>
+</div>
+
+<!-- LAW BANNER -->
+<div class="law-banner">
+  <h3>Key 2025 Tax Law Changes</h3>
+  <ul class="law-list">
+    <li><strong>State and local tax deduction limit raised from $10,000 to $40,000</strong> — this may make itemizing worthwhile even if it wasn't before</li>
+    <li><strong>New: Deduct up to $10,000 of interest on a car loan</strong> for a new vehicle built in the United States</li>
+    <li><strong>Home mortgage interest cap of $750,000 is now permanent</strong> — it was set to expire after 2025</li>
+    <li><strong>Miscellaneous work-related deductions are permanently gone</strong> — investment advisory fees, unreimbursed employee expenses, etc.</li>
+    <li><strong>Charitable IRA gifts (QCD): limit raised to $108,000 per person</strong> for those 70½ or older</li>
+    <li><strong>Standard deduction: $15,750 (single) / $31,500 (married filing jointly)</strong> — itemizing only helps if your total deductions exceed these amounts</li>
+  </ul>
+</div>
+
+<!-- CLIENT INFO -->
+<div class="sec-label">About You</div>
+<div class="client-block">
+  <div class="field">
+    <label>Full Legal Name — Primary Taxpayer <span class="req">*</span></label>
+    <input type="text" placeholder="As it appears on your tax return"
+      data-tip-title="Your Legal Name"
+      data-tip="Enter your full name exactly as it appears on your Social Security card or ITIN letter — this must match your tax return precisely.">
+  </div>
+  <div class="field">
+    <label>Social Security / ITIN — Last 4 Digits Only <span class="req">*</span></label>
+    <input type="text" placeholder="XXX-XX-####" maxlength="11"
+      data-tip-title="Social Security or ITIN"
+      data-tip="For security, provide only the last 4 digits. We use this to match your questionnaire to your file at Ikshana. Your full number is on file from prior engagements.">
+  </div>
+  <div class="field">
+    <label>Spouse or Partner Name <span style="font-weight:400;color:var(--txt-soft);font-size:12px">(if filing jointly)</span></label>
+    <input type="text" placeholder="Full legal name"
+      data-tip-title="Spouse or Partner"
+      data-tip="If you are filing a joint return with your spouse or registered domestic partner, enter their full legal name. Leave blank if filing as Single, Head of Household, or Married Filing Separately.">
+  </div>
+  <div class="field">
+    <label>Filing Status <span class="req">*</span></label>
+    <select id="filingStatus" onchange="onFilingChange()"
+      data-tip-title="Filing Status"
+      data-tip="Your filing status affects your standard deduction and certain deduction limits. Choose the status that applies for the full 2025 tax year. Note: if you are Married Filing Separately, your state and local tax deduction cap is $20,000 (not $40,000). Ikshana's team will confirm the best status for your situation.">
+      <option value="">Select your filing status...</option>
+      <option value="single">Single</option>
+      <option value="mfj">Married Filing Jointly</option>
+      <option value="mfs">Married Filing Separately</option>
+      <option value="hoh">Head of Household</option>
+      <option value="qss">Qualifying Surviving Spouse</option>
+    </select>
+  </div>
+  <div class="field full" id="mfs-alert" style="display:none">
+    <div class="alert alert-warn" style="margin:0"><strong>Married Filing Separately:</strong> Your state and local tax (SALT) deduction cap is <strong>$20,000</strong> — half of the standard $40,000 limit. This is automatically applied in your summary below.</div>
+  </div>
+  <div class="field full">
+    <label>Approximate Total Income for 2025 (before any deductions) <span class="req">*</span></label>
+    <div class="dw"><input type="number" id="agiInput" placeholder="0.00" onchange="updateSummary()"
+      data-tip-title="Your Total Income (Before Deductions)"
+      data-tip="Enter your best estimate of all income you received in 2025 — wages, self-employment income, retirement account distributions, investment income, rental income, and anything else — before subtracting any deductions. This is used to calculate the medical expense threshold (only costs above 7.5% of this figure are deductible) and to flag any income-based phase-outs. An estimate is fine — Ikshana's team will verify from your documents."></div>
+  </div>
+  <div class="field full">
+    <label>Do you think you may be subject to the Alternative Minimum Tax (AMT)?</label>
+    <div class="rg inline">
+      <label class="ri"
+        data-tip-title="Alternative Minimum Tax (AMT)"
+        data-tip="The AMT is a separate, parallel tax calculation that applies to a small number of higher-income taxpayers. If you are subject to AMT, your state and local tax deduction is completely disallowed on the AMT calculation. Most people are NOT subject to AMT — only about 200,000 taxpayers nationally after the 2018 reforms. If you're unsure, select 'Not sure' and Ikshana's team will check.">
+        <input type="radio" name="amt"> <span class="ilabel">Yes</span>
+      </label>
+      <label class="ri"><input type="radio" name="amt"> <span class="ilabel">No</span></label>
+      <label class="ri"><input type="radio" name="amt"> <span class="ilabel">Not sure</span></label>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+  SECTION 1 — MEDICAL & DENTAL
+════════════════════════════════════════════════════ -->
+<div class="sec-card" id="s1">
+  <div class="sec-hdr" onclick="toggle('s1')">
+    <div class="sec-ico" style="background:linear-gradient(135deg,#2060A8,#4080C0)">M</div>
+    <div class="sec-meta">
+      <div class="sec-title">Medical &amp; Dental Expenses</div>
+      <div class="sec-desc">Out-of-pocket costs not covered by insurance — only amounts above 7.5% of your income qualify</div>
+    </div>
+    <div class="sec-dot" id="dot-s1"></div><span class="chevron">&#9660;</span>
+  </div>
+  <div class="sec-body" id="body-s1">
+    <div class="alert alert-info">Only <strong>unreimbursed</strong> amounts count. Subtract anything your health plan, HSA, FSA, or HRA paid back. The deductible amount is only what exceeds <strong>7.5% of your total income</strong> entered above. This 7.5% threshold is now permanent under the new law.</div>
+
+    <div class="qgroup">
+      <div class="qgroup-title">Insurance Premiums You Paid Out of Pocket</div>
+      <div class="row c2">
+        <div class="field"><label>Health insurance premiums (after-tax payments only)</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Health Insurance Premiums"
+            data-tip="Include premiums you paid directly to an insurer or through COBRA, using money that was already taxed. Do NOT include amounts deducted from your paycheck before taxes (pre-tax), or anything your employer pays. Premiums for you, your spouse, and dependents all qualify."></div></div>
+        <div class="field"><label>Long-term care insurance premiums</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Long-Term Care Insurance"
+            data-tip="Premiums for policies covering nursing home care or in-home assistance are deductible up to an IRS age-based limit (roughly $480 to $6,020 depending on your age). Enter the full amount paid — Ikshana's team will apply the correct age-based cap."></div></div>
+        <div class="field"><label>Dental and vision insurance premiums</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Dental &amp; Vision Insurance"
+            data-tip="After-tax premiums paid for standalone dental or vision plans. Same rules as health insurance — only after-tax, out-of-pocket amounts qualify."></div></div>
+        <div class="field"><label>Medicare Part B, C, and D premiums</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Medicare Premiums"
+            data-tip="Monthly Medicare premiums are deductible medical expenses. Your SSA-1099 (Social Security benefit statement) shows the total Medicare premiums withheld during 2025. Include Part B (doctor coverage), Part C (Medicare Advantage), and Part D (prescription drug plans)."></div></div>
+      </div>
+    </div>
+
+    <div class="qgroup">
+      <div class="qgroup-title">Medical &amp; Dental Care Costs</div>
+      <div class="row c2">
+        <div class="field"><label>Doctor, specialist, and hospital bills</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Doctor &amp; Hospital Bills"
+            data-tip="Your share of bills from physicians, hospitals, urgent care centers, and specialists — after insurance pays its portion. Include co-pays, co-insurance amounts, and amounts applied to your annual deductible."></div></div>
+        <div class="field"><label>Surgery, procedures, and lab or diagnostic tests</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Surgery &amp; Diagnostic Tests"
+            data-tip="Your out-of-pocket share of costs for surgeries, medical procedures, X-rays, MRIs, blood tests, and similar diagnostics — only what you paid after insurance."></div></div>
+        <div class="field"><label>Dental treatment (crowns, braces, implants, extractions)</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Dental Treatment"
+            data-tip="Most dental expenses qualify — fillings, crowns, bridges, braces, implants, and root canals. Purely cosmetic work (teeth whitening, veneers for appearance only) does not qualify."></div></div>
+        <div class="field"><label>Eye exams, glasses, contact lenses, LASIK</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Vision Care"
+            data-tip="Eye exams, prescription eyeglasses, contact lenses and solutions, and corrective surgery like LASIK all qualify. Non-prescription reading glasses do not."></div></div>
+        <div class="field"><label>Mental health and therapy appointments</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Mental Health Treatment"
+            data-tip="Fees paid to licensed psychiatrists, psychologists, therapists, and counselors qualify. Inpatient psychiatric hospital stays also qualify. Costs must be for treatment of a specific condition — general stress management or life coaching does not."></div></div>
+        <div class="field"><label>Physical, occupational, and speech therapy</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Physical &amp; Occupational Therapy"
+            data-tip="Out-of-pocket costs for physical therapy (PT), occupational therapy (OT), and speech-language pathology sessions. Include co-pays and amounts not covered by insurance."></div></div>
+        <div class="field"><label>Chiropractic care</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Chiropractic Care"
+            data-tip="Payments to licensed chiropractors for medically necessary adjustments qualify. Include co-pays and any amounts your insurance did not cover."></div></div>
+        <div class="field"><label>Fertility treatments and IVF</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Fertility Treatments"
+            data-tip="IVF cycles, egg freezing, fertility drugs, and related diagnostic and monitoring costs all qualify. These can be significant — keep all receipts and Explanation of Benefit (EOB) statements from your insurer."></div></div>
+        <div class="field"><label>Nursing home or assisted living costs</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Nursing Home / Assisted Living"
+            data-tip="If the primary reason for the stay is medical care, the full cost qualifies. If the stay is mainly for personal or custodial care and medical care is secondary, only the separately-stated medical portion qualifies. Ask Ikshana's team if you are unsure how to split the amount."></div></div>
+        <div class="field"><label>Acupuncture and other prescribed alternative treatments</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Acupuncture &amp; Alternative Treatments"
+            data-tip="Acupuncture is specifically recognized by the IRS as a deductible medical expense. Some other alternative treatments may qualify if prescribed by a licensed medical professional for a diagnosed condition. General wellness products, vitamins, and supplements do not qualify."></div></div>
+      </div>
+    </div>
+
+    <div class="qgroup">
+      <div class="qgroup-title">Prescriptions &amp; Medical Equipment</div>
+      <div class="row c2">
+        <div class="field"><label>Prescription medications</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Prescription Medications"
+            data-tip="Your out-of-pocket cost for prescribed drugs — co-pays plus any amounts not covered by insurance. Over-the-counter medications generally do not qualify, with the exception of insulin."></div></div>
+        <div class="field"><label>Insulin and diabetic supplies</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Insulin &amp; Diabetic Supplies"
+            data-tip="Insulin (including over-the-counter insulin) and diabetic testing supplies such as test strips, lancets, and continuous glucose monitors all qualify as deductible medical expenses."></div></div>
+        <div class="field"><label>Medical equipment (wheelchair, CPAP, hearing aids)</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Durable Medical Equipment"
+            data-tip="Medically necessary equipment qualifies — wheelchairs, walkers, CPAP and BiPAP machines, hearing aids, nebulizers, and similar items. Must be for medical use, not general wellness."></div></div>
+        <div class="field"><label>Prosthetics and orthotics</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Prosthetics &amp; Orthotics"
+            data-tip="Prosthetic limbs, custom orthotics, braces, and similar medically-prescribed devices all qualify. Include both the device cost and any fitting or adjustment fees."></div></div>
+      </div>
+    </div>
+
+    <div class="qgroup">
+      <div class="qgroup-title">Home Modifications &amp; Travel for Medical Care</div>
+      <div class="row c2">
+        <div class="field"><label>Home modifications required by a medical condition</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Medical Home Modifications"
+            data-tip="Costs of adding wheelchair ramps, stair lifts, grab bars, or widened doorways that are medically necessary may be deductible. The amount is reduced by any increase in your home's market value due to the improvement. Modifications that don't increase home value (like grab bars in a bathroom) are generally fully deductible."></div></div>
+        <div class="field"><label>Miles driven to medical appointments</label>
+          <input type="number" placeholder="Number of miles"
+            data-tip-title="Medical Mileage"
+            data-tip="The IRS allows a standard deduction of 21 cents per mile for driving to and from medical appointments, hospitals, pharmacies, and therapy in 2025. Enter the total miles driven — we calculate the deduction. Keep a mileage log with dates, destinations, and purpose."></div>
+        <div class="field"><label>Other medical travel (airfare, lodging)</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Medical Travel — Airfare &amp; Lodging"
+            data-tip="Airfare or other transportation to reach medical care qualifies. Lodging is deductible up to $50 per night per person if the stay is essential to medical treatment. Meals are not deductible. Keep all receipts."></div></div>
+      </div>
+    </div>
+
+    <div class="field"><label>Other medical or dental expenses not listed above:</label>
+      <textarea placeholder="Describe the expense and estimated amount..."
+        data-tip-title="Other Medical Expenses"
+        data-tip="Examples that may qualify: weight-loss programs prescribed for a diagnosed disease (such as obesity or hypertension), smoking-cessation programs and prescription cessation aids, special schooling for a child with a learning disability caused by a medical condition, and guide dogs or other service animals."></textarea></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+  SECTION 2 — SALT
+════════════════════════════════════════════════════ -->
+<div class="sec-card" id="s2">
+  <div class="sec-hdr" onclick="toggle('s2')">
+    <div class="sec-ico" style="background:linear-gradient(135deg,#1A509A,#3070B8)">S</div>
+    <div class="sec-meta">
+      <div class="sec-title">State &amp; Local Taxes Paid <span class="tag tag-upd">Updated 2025</span></div>
+      <div class="sec-desc">Limit raised to $40,000 for 2025 — state income or sales tax plus property taxes</div>
+    </div>
+    <div class="sec-dot" id="dot-s2"></div><span class="chevron">&#9660;</span>
+  </div>
+  <div class="sec-body" id="body-s2">
+    <div class="alert alert-warn"><strong>2025 Law Change:</strong> The annual cap on state and local tax deductions was raised from $10,000 to <strong>$40,000</strong> for most filers (Married Filing Separately: $20,000 — already reflected in your summary based on the filing status you selected above). If your total income exceeds $500,000, the cap begins to phase down. You can deduct state/local income taxes <em>or</em> sales taxes — whichever gives you the higher deduction — but not both.</div>
+
+    <div class="qgroup">
+      <div class="qgroup-title">State Income Taxes</div>
+      <div class="row c2">
+        <div class="field"><label>State income taxes withheld from your paycheck(s)</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="State Tax Withheld from Paychecks"
+            data-tip="This is the amount withheld from your wages for state income tax throughout 2025. Find it on your W-2 form in Box 17. If you have multiple W-2s, add all Box 17 amounts together."></div></div>
+        <div class="field"><label>State estimated tax payments made during 2025</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="State Estimated Tax Payments"
+            data-tip="If you made quarterly payments directly to your state tax authority in 2025 (common for self-employed individuals or those with investment income), enter the total paid. Include payments made in January 2026 for the 2025 tax year if they relate to 2025 liability."></div></div>
+        <div class="field"><label>Local or city income taxes withheld or paid</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Local Income Taxes"
+            data-tip="Some cities and counties have their own income tax — common in New York City, Philadelphia, Detroit, and many Ohio and Pennsylvania municipalities. Check your W-2 Box 19 for local taxes withheld, and include any direct payments to local tax authorities."></div></div>
+        <div class="field"><label>Prior-year state tax balance paid in 2025</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Prior-Year State Tax Balance"
+            data-tip="If you owed state taxes when you filed your 2024 state return and paid that balance in 2025, that payment is deductible in 2025. Do not include this if you received a state tax refund that you reported as income — ask Ikshana's team if you are unsure."></div></div>
+      </div>
+    </div>
+
+    <div class="qgroup">
+      <div class="qgroup-title">Sales Tax (Alternative to Income Tax)</div>
+      <div class="field">
+        <label>Would you like to deduct general sales taxes instead of state income taxes?</label>
+        <div class="rg inline">
+          <label class="ri"
+            data-tip-title="Sales Tax vs. Income Tax"
+            data-tip="You can choose to deduct either state income taxes or general sales taxes — whichever is larger. Choosing sales tax is typically beneficial only if you live in a state with no income tax (Texas, Florida, Washington, Nevada, South Dakota, Wyoming, Alaska) or if you made a very large taxable purchase such as a vehicle or boat in 2025.">
+            <input type="radio" name="salestax" value="yes" onchange="showCond('cond-st',true)"> <span class="ilabel">Yes — use sales tax</span>
+          </label>
+          <label class="ri"><input type="radio" name="salestax" value="no" onchange="showCond('cond-st',false)"> <span class="ilabel">No — use income tax (most common)</span></label>
+        </div>
+        <div class="cond" id="cond-st">
+          <div class="row c2">
+            <div class="field"><label>State you lived in during 2025</label>
+              <input type="text" placeholder="e.g., Texas"
+                data-tip-title="State for Sales Tax Table"
+                data-tip="The IRS has published standard sales tax amounts by state and income level — you don't need receipts for everyday purchases. We look up your state's table amount and add actual sales tax paid on any large purchases on top. Enter your state of residence for 2025."></div>
+            <div class="field"><label>Sales tax paid on large purchases (vehicles, boats, major appliances)</label>
+              <div class="dw"><input type="number" placeholder="0.00"
+                data-tip-title="Sales Tax on Large Purchases"
+                data-tip="If you made a major purchase in 2025 — a new or used vehicle, boat, aircraft, or major home improvement materials — the actual sales tax on that item can be added on top of the IRS table amount. Enter the sales tax paid, which should appear on your purchase receipt or sales contract."></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qgroup">
+      <div class="qgroup-title">Property Taxes</div>
+      <div class="row c2">
+        <div class="field"><label>Property taxes on your primary home</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Property Tax — Primary Home"
+            data-tip="The annual real estate or property tax you paid to your county or municipality for your main home. This appears on your mortgage lender's annual escrow statement or directly on your tax bill. Note: special assessments, transfer taxes, and HOA fees do NOT qualify."></div></div>
+        <div class="field"><label>Property taxes on a vacation or second home</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Property Tax — Second Home"
+            data-tip="Property taxes on a second home (vacation house, lake house, condo) also qualify. If this property was also rented out during the year, some of the tax may be better deducted on your rental income schedule — Ikshana's team will review."></div></div>
+        <div class="field"><label>Property taxes on other properties (investment, land)</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Property Tax — Other Properties"
+            data-tip="Taxes on rental properties or investment land. These are often more advantageous to deduct on your rental income schedule (Schedule E) where there is no dollar cap. Include them here and Ikshana's team will determine the best placement."></div></div>
+        <div class="field"><label>Vehicle registration fees (value-based portion only)</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Vehicle Registration — Ad Valorem Portion"
+            data-tip="Only the part of your vehicle registration fee that is based on the value of the vehicle qualifies as a tax deduction — this is called an ad valorem fee. Flat fees for registration do not qualify. Many states blend both — check your registration notice or state DMV website for the breakdown. This is common in states like California and Virginia."></div></div>
+      </div>
+    </div>
+
+    <div class="alert alert-info" style="margin-top:0"><strong>Pass-Through Business Owners:</strong> If you own an S-corp, partnership, or LLC, many states allow the entity to pay state income taxes as a business expense — completely bypassing the personal SALT cap. Ask Ikshana's team if this strategy applies to you.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+  SECTION 3 — MORTGAGE INTEREST
+════════════════════════════════════════════════════ -->
+<div class="sec-card" id="s3">
+  <div class="sec-hdr" onclick="toggle('s3')">
+    <div class="sec-ico" style="background:linear-gradient(135deg,#5A3E9A,#7B5EC0)">H</div>
+    <div class="sec-meta">
+      <div class="sec-title">Home Mortgage Interest <span class="tag tag-upd">Updated 2025</span></div>
+      <div class="sec-desc">Primary and second home mortgage interest and points — $750,000 loan cap now permanent</div>
+    </div>
+    <div class="sec-dot" id="dot-s3"></div><span class="chevron">&#9660;</span>
+  </div>
+  <div class="sec-body" id="body-s3">
+    <div class="alert alert-warn"><strong>2025 Update:</strong> The cap limiting the deductible mortgage balance to $750,000 is now <strong>permanent</strong> — it was previously scheduled to expire after 2025. Mortgages taken out before December 16, 2017 keep the older $1,000,000 limit. Home equity loan interest is deductible only if the borrowed money was used to buy, build, or substantially improve the home that secures the loan.</div>
+
+    <div class="qgroup">
+      <div class="qgroup-title">Primary Home</div>
+      <div class="row c2">
+        <div class="field"><label>Mortgage interest paid — from Form 1098, Box 1</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Mortgage Interest — Form 1098 Box 1"
+            data-tip="Your lender sends you a Form 1098 each January showing the total interest you paid the prior year. The deductible interest is in Box 1. If you have multiple loans on the same property, add their Box 1 amounts. If you pay a private individual (no Form 1098), you can still deduct the interest — provide Ikshana's team with the lender's name, address, and taxpayer ID."></div></div>
+        <div class="field"><label>Remaining loan balance — from Form 1098, Box 2</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Loan Balance — Form 1098 Box 2"
+            data-tip="The outstanding principal on your mortgage as of January 1, 2025 (or origination date if the loan started in 2025), shown in Box 2 of Form 1098. We use this to verify the loan stays within the $750,000 deductible limit."></div></div>
+        <div class="field"><label>Date you originally took out this mortgage</label>
+          <input type="text" placeholder="MM/YYYY"
+            data-tip-title="Loan Origination Date"
+            data-tip="The closing date of your original mortgage. This determines which limit applies: loans closed on or before December 15, 2017 qualify under the $1,000,000 cap; loans after that date are limited to $750,000. Use the date from your original closing disclosure."></div>
+        <div class="field"><label>Points paid on a new purchase or refinance in 2025</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Mortgage Points"
+            data-tip="Points (also called origination fees or discount points) paid to get a mortgage may be deductible. For a home purchase loan, points are generally fully deductible in the year paid. For a refinance, they must be spread over the life of the loan. Check Box 6 of Form 1098 — your lender should have reported them there."></div></div>
+      </div>
+    </div>
+
+    <div class="qgroup">
+      <div class="qgroup-title">Second or Vacation Home</div>
+      <div class="field">
+        <label>Do you have a mortgage on a second home?</label>
+        <div class="rg inline">
+          <label class="ri"
+            data-tip-title="Second Home Mortgage Interest"
+            data-tip="You can deduct mortgage interest on up to two qualified homes — your primary residence and one other home you own (vacation home, lake house, etc.). The $750,000 loan cap applies to the combined balance across both homes.">
+            <input type="radio" name="sechome" value="yes" onchange="showCond('cond-sh',true)"> <span class="ilabel">Yes</span>
+          </label>
+          <label class="ri"><input type="radio" name="sechome" value="no" onchange="showCond('cond-sh',false)"> <span class="ilabel">No</span></label>
+        </div>
+        <div class="cond" id="cond-sh">
+          <div class="row c2">
+            <div class="field"><label>Mortgage interest — second home (Form 1098 Box 1)</label>
+              <div class="dw"><input type="number" placeholder="0.00"></div></div>
+            <div class="field"><label>Remaining loan balance — second home</label>
+              <div class="dw"><input type="number" placeholder="0.00"></div></div>
+            <div class="field"><label>Was this home rented out at any point in 2025?</label>
+              <div class="rg inline">
+                <label class="ri"
+                  data-tip-title="Second Home Rental Use"
+                  data-tip="If your second home was rented to tenants during 2025, the deduction rules become more complex — the split between Schedule A (mortgage interest) and Schedule E (rental expenses) depends on how many days you personally used the home versus how many days it was rented. Ikshana's team will calculate the correct allocation.">
+                  <input type="radio" name="sh-rent"> <span class="ilabel">Yes — rented out</span>
+                </label>
+                <label class="ri"><input type="radio" name="sh-rent"> <span class="ilabel">No — personal use only</span></label>
+              </div>
+            </div>
+            <div class="field"><label>Personal days used &nbsp;/&nbsp; Rental days in 2025</label>
+              <div class="row c2">
+                <input type="number" placeholder="Personal days">
+                <input type="number" placeholder="Rental days">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qgroup">
+      <div class="qgroup-title">Home Equity Loan or Line of Credit (HELOC)</div>
+      <div class="field">
+        <label>Did you have a home equity loan or HELOC in 2025?</label>
+        <div class="rg inline">
+          <label class="ri"
+            data-tip-title="Home Equity / HELOC Interest"
+            data-tip="Interest on a home equity loan or HELOC is only deductible if you used the borrowed funds to buy, build, or substantially improve the home that secures the loan. If you used the funds for personal expenses (vacation, credit card payoff, etc.) the interest is not deductible here. Business or investment use may be deductible on a different schedule — Ikshana's team will advise.">
+            <input type="radio" name="heloc" value="yes" onchange="showCond('cond-he',true)"> <span class="ilabel">Yes</span>
+          </label>
+          <label class="ri"><input type="radio" name="heloc" value="no" onchange="showCond('cond-he',false)"> <span class="ilabel">No</span></label>
+        </div>
+        <div class="cond" id="cond-he">
+          <div class="row c2">
+            <div class="field"><label>Interest paid on HELOC or home equity loan in 2025</label>
+              <div class="dw"><input type="number" placeholder="0.00"></div></div>
+            <div class="field"><label>What were the loan proceeds used for?</label>
+              <select
+                data-tip-title="What You Used the HELOC Funds For"
+                data-tip="Only funds used to buy, build, or substantially improve the home that secures the loan result in deductible interest here. 'Substantially improve' generally means a significant renovation or addition — not routine maintenance. For mixed use, Ikshana's team will calculate the deductible portion.">
+                <option value="">Select purpose...</option>
+                <option>Buy, build, or improve the home securing the loan — deductible here</option>
+                <option>Personal expenses (vacation, paying off other debts) — NOT deductible</option>
+                <option>Business expenses — may be deductible on Schedule C</option>
+                <option>Investment purchases — may be deductible as investment interest</option>
+                <option>Mix of purposes — Ikshana's team will allocate</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qgroup">
+      <div class="qgroup-title">Mortgage Insurance Premiums</div>
+      <div class="row c2">
+        <div class="field"><label>Private Mortgage Insurance (PMI) premiums</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Private Mortgage Insurance (PMI)"
+            data-tip="PMI protects your lender if you default on the loan and is typically required when your down payment is less than 20% of the purchase price. The deductibility of PMI for 2025 is subject to whether Congress extended this provision — Ikshana's team will confirm. Enter the amount paid and we will advise."></div></div>
+        <div class="field"><label>FHA insurance, VA funding fee, or USDA guarantee fee</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Government-Backed Loan Fees"
+            data-tip="Mortgage insurance fees on government-backed loans follow the same rules as PMI. Your annual mortgage statement or Form 1098 should show these amounts. Enter the total paid in 2025."></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+  SECTION 4 — AUTO LOAN INTEREST (NEW 2025)
+════════════════════════════════════════════════════ -->
+<div class="sec-card" id="s4">
+  <div class="sec-hdr" onclick="toggle('s4')">
+    <div class="sec-ico" style="background:linear-gradient(135deg,#0F6B3A,#1A9A52)">A</div>
+    <div class="sec-meta">
+      <div class="sec-title">Car Loan Interest <span class="tag tag-new">New 2025</span></div>
+      <div class="sec-desc">Deduct up to $10,000 of interest on a new US-built vehicle — income limits apply</div>
+    </div>
+    <div class="sec-dot" id="dot-s4"></div><span class="chevron">&#9660;</span>
+  </div>
+  <div class="sec-body" id="body-s4">
+    <div class="alert alert-new"><strong>Brand-new deduction for 2025:</strong> You can now deduct up to <strong>$10,000 per year</strong> in interest paid on a loan for a <strong>new vehicle finally assembled in the United States</strong>. This deduction phases out if your income exceeds $100,000 (single) or $200,000 (married filing jointly). Used vehicles do not qualify. Verify US assembly on your vehicle's window sticker (Monroney label) or at nhtsa.gov.</div>
+    <div class="field">
+      <label>Did you pay interest on a car loan for a new, US-built vehicle in 2025?</label>
+      <div class="rg inline">
+        <label class="ri"
+          data-tip-title="New Vehicle Loan Interest — Qualifications"
+          data-tip="To qualify: (1) The vehicle must be brand new — not used or certified pre-owned. (2) It must have been finally assembled in the United States — check the Monroney window sticker at the dealership or use the free VIN decoder at nhtsa.gov/vehicle-safety/vin. (3) You must have a financing loan — a cash purchase generates no interest to deduct. The deduction covers interest actually paid in 2025, up to $10,000 total.">
+          <input type="radio" name="auto" value="yes" onchange="showCond('cond-auto',true)"> <span class="ilabel">Yes</span>
+        </label>
+        <label class="ri"><input type="radio" name="auto" value="no" onchange="showCond('cond-auto',false)"> <span class="ilabel">No</span></label>
+      </div>
+      <div class="cond" id="cond-auto">
+        <div class="row c2">
+          <div class="field"><label>Total car loan interest paid in 2025 (maximum deduction: $10,000)</label>
+            <div class="dw"><input type="number" placeholder="0.00"
+              data-tip-title="Car Loan Interest Amount"
+              data-tip="Enter the total interest — not principal payments — paid on the qualifying vehicle loan in 2025. This appears on your annual loan statement from the lender or financing company. The maximum deductible amount is $10,000 regardless of actual interest paid."></div></div>
+          <div class="field"><label>Vehicle year, make, and model</label>
+            <input type="text" placeholder="e.g., 2025 Ford F-150"
+              data-tip-title="Vehicle Details"
+              data-tip="Enter the year, make, and model. Keep your purchase contract and window sticker as supporting documentation — Ikshana's team will need these to confirm the vehicle qualifies."></div>
+          <div class="field"><label>Was the vehicle assembled in the United States?</label>
+            <div class="rg inline">
+              <label class="ri"
+                data-tip-title="Verifying US Final Assembly"
+                data-tip="To verify US assembly: (1) Check the vehicle's window sticker (Monroney label from the dealership) — it states the 'Final Assembly Point' with a specific city and country. Or (2) Use the free VIN decoder at nhtsa.gov/vehicle-safety/vin — enter your VIN and look for 'Plant Country: United States.' Vehicles assembled in Canada or Mexico do not qualify even if they are American brands.">
+                <input type="radio" name="auto-us"> <span class="ilabel">Yes — confirmed US assembled</span>
+              </label>
+              <label class="ri"><input type="radio" name="auto-us"> <span class="ilabel">No / Not sure</span></label>
+            </div>
+          </div>
+          <div class="field"><label>Date of vehicle purchase</label>
+            <input type="text" placeholder="MM/DD/YYYY"
+              data-tip-title="Purchase Date"
+              data-tip="Enter the date you purchased and took possession of the vehicle. This should match your sales contract or title transfer date."></div>
+          <div class="field"><label>Is this vehicle used for business as well?</label>
+            <select
+              data-tip-title="Personal vs. Business Use of Vehicle"
+              data-tip="If you also use this vehicle for your business, the interest must be allocated. Only the personal-use portion belongs on Schedule A (here). The business-use portion can be deducted on Schedule C. If the vehicle is exclusively personal, there is no split needed.">
+              <option value="">Select...</option>
+              <option>100% personal use — no allocation needed</option>
+              <option>Mix of personal and business use — Ikshana's team will allocate</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+  SECTION 5 — CHARITABLE CONTRIBUTIONS
+════════════════════════════════════════════════════ -->
+<div class="sec-card" id="s5">
+  <div class="sec-hdr" onclick="toggle('s5')">
+    <div class="sec-ico" style="background:linear-gradient(135deg,#8A3A78,#B058A0)">C</div>
+    <div class="sec-meta">
+      <div class="sec-title">Charitable Contributions <span class="tag tag-upd">Updated 2025</span></div>
+      <div class="sec-desc">Cash, property, and IRA charitable gifts — 2025 is the last year at the full 37% tax benefit</div>
+    </div>
+    <div class="sec-dot" id="dot-s5"></div><span class="chevron">&#9660;</span>
+  </div>
+  <div class="sec-body" id="body-s5">
+    <div class="alert alert-warn"><strong>2025 Planning Note:</strong> If you are in the highest federal tax bracket (37%), this is the last year the full 37% benefit applies to your charitable deductions. Starting in 2026, the benefit will be capped at 35% for top-bracket filers. If you are planning significant charitable gifts, consider making them before December 31, 2025. Annual income limits: 60% of your total income for cash gifts, 30% for donated property.</div>
+
+    <div class="qgroup">
+      <div class="qgroup-title">Cash and Electronic Donations</div>
+      <div class="row c2">
+        <div class="field"><label>Total cash, check, and card donations to charitable organizations</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Cash Donations"
+            data-tip="Include donations made by cash, check, credit card, debit card, or bank transfer to IRS-recognized charities (501(c)(3) nonprofits). You need a bank record for any amount, and a written acknowledgment from the charity for any single gift of $250 or more. Do NOT include donations to individuals, political campaigns, or personal crowdfunding campaigns (GoFundMe for individuals) — these do not qualify."></div></div>
+        <div class="field"><label>Payroll giving or employer-matched donations</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Payroll Giving"
+            data-tip="If you gave through your employer's payroll giving program, enter only your out-of-pocket employee contribution — not the employer match. Your employer match is the company's deduction, not yours. Your pay stub or W-2 will show the amount withheld for charity."></div></div>
+        <div class="field"><label>Donations to religious organizations (church, temple, mosque, etc.)</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Religious Donations"
+            data-tip="Tithes, offerings, and other donations to qualifying religious organizations are fully deductible. For any single gift of $250 or more, you need a written acknowledgment or receipt from the organization."></div></div>
+        <div class="field"><label>Political contributions (enter for our records — NOT deductible)</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Political Contributions — Not Deductible"
+            data-tip="Donations to political parties, candidates, PACs, or political campaigns are NEVER tax-deductible under any circumstances. We ask for these only to make sure they are not accidentally included in your deduction total."></div></div>
+      </div>
+    </div>
+
+    <div class="qgroup">
+      <div class="qgroup-title">Non-Cash Property Donations</div>
+      <div class="field">
+        <label>Did you donate property of any kind (clothing, stocks, vehicles, cryptocurrency, etc.)?</label>
+        <div class="rg inline">
+          <label class="ri"
+            data-tip-title="Non-Cash Donations — Overview"
+            data-tip="Non-cash donations are deducted at fair market value on the date of the gift. Key rules: (1) If total non-cash donations exceed $500, Form 8283 must be filed with your return. (2) For items valued over $5,000 (except publicly traded stocks), a qualified independent appraisal is required. (3) Donating appreciated stocks or cryptocurrency is highly efficient — you avoid capital gains tax AND deduct the full current market value.">
+            <input type="radio" name="noncash" value="yes" onchange="showCond('cond-nc',true)"> <span class="ilabel">Yes</span>
+          </label>
+          <label class="ri"><input type="radio" name="noncash" value="no" onchange="showCond('cond-nc',false)"> <span class="ilabel">No</span></label>
+        </div>
+        <div class="cond" id="cond-nc">
+          <div class="cg" style="margin-bottom:14px">
+            <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">Clothing and household items (Goodwill, Salvation Army, etc.)</span><span class="isub">Deductible at fair thrift-store value — not original cost; Form 8283 needed if total non-cash exceeds $500</span></div></label>
+            <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">Publicly traded stocks, mutual funds, or ETFs</span><span class="isub">Highly efficient: you avoid capital gains on appreciation AND deduct full current market value</span></div></label>
+            <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">Vehicle (car, boat, or aircraft)</span><span class="isub">If the charity sells it, your deduction is limited to the sale proceeds; charity must provide Form 1098-C</span></div></label>
+            <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">Real estate or land</span><span class="isub">Complex rules apply; qualified independent appraisal required</span></div></label>
+            <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">Artwork, jewelry, or collectibles</span><span class="isub">Qualified appraisal required if value exceeds $5,000</span></div></label>
+            <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">Cryptocurrency or other digital assets</span><span class="isub">Donate appreciated crypto: avoid capital gains and deduct current value; Form 8283 required</span></div></label>
+          </div>
+          <div class="row c2">
+            <div class="field"><label>Estimated total fair market value of all non-cash donations</label>
+              <div class="dw"><input type="number" placeholder="0.00"
+                data-tip-title="Fair Market Value — Non-Cash Gifts"
+                data-tip="Fair market value is what a willing buyer would pay a willing seller on the donation date — not your original cost and not sentimental value. For clothing: use thrift store prices. For stocks: use the average of high and low price on the transfer date. For other property: use a qualified appraisal or comparable market data."></div></div>
+            <div class="field"><label>Do you have qualified appraisals for items valued over $5,000?</label>
+              <div class="rg inline">
+                <label class="ri"><input type="radio" name="appr"> <span class="ilabel">Yes</span></label>
+                <label class="ri"><input type="radio" name="appr"> <span class="ilabel">No — need to obtain one</span></label>
+                <label class="ri"><input type="radio" name="appr"> <span class="ilabel">Not applicable</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qgroup">
+      <div class="qgroup-title">Charitable Gifts from Your IRA (Age 70½ or Older Only)</div>
+      <div class="field">
+        <label>Did you transfer money directly from your IRA to a charity in 2025?</label>
+        <div class="rg inline">
+          <label class="ri"
+            data-tip-title="IRA Charitable Gift (QCD — Qualified Charitable Distribution)"
+            data-tip="A Qualified Charitable Distribution (QCD) is a direct transfer from your IRA to a qualifying charity. For 2025, the limit is $108,000 per person (up from $105,000 in 2024). The key advantage: the transferred amount is excluded from your taxable income entirely — better than a regular deduction. It also counts toward your Required Minimum Distribution (RMD). You must be age 70½ or older, and the check must go directly from the IRA custodian to the charity — you cannot receive the money first.">
+            <input type="radio" name="qcd" value="yes" onchange="showCond('cond-qcd',true)"> <span class="ilabel">Yes</span>
+          </label>
+          <label class="ri"><input type="radio" name="qcd" value="no" onchange="showCond('cond-qcd',false)"> <span class="ilabel">No</span></label>
+          <label class="ri"><input type="radio" name="qcd" value="na"> <span class="ilabel">Not applicable (under 70½)</span></label>
+        </div>
+        <div class="cond" id="cond-qcd">
+          <div class="row c2">
+            <div class="field"><label>Total IRA-to-charity transfer amount (2025 limit: $108,000 per person)</label>
+              <div class="dw"><input type="number" placeholder="0.00"
+                data-tip-title="QCD Amount"
+                data-tip="Enter the total transferred directly from your IRA to charity in 2025. The limit is $108,000 per person — if both you and your spouse each have IRAs, each of you can do up to $108,000. The amount appears on your Form 1099-R from the IRA custodian — confirm it is coded correctly as a QCD."></div></div>
+            <div class="field"><label>Did the funds go directly from the IRA custodian to the charity (never through your hands)?</label>
+              <div class="rg inline">
+                <label class="ri"
+                  data-tip-title="Direct Transfer Requirement"
+                  data-tip="This is critical — the transfer must go directly from your IRA custodian (Fidelity, Vanguard, Schwab, etc.) to the charity. If you received a check made out to yourself and then donated it, the transfer does not qualify as a QCD and will be taxed as regular income.">
+                  <input type="radio" name="qcd-direct"> <span class="ilabel">Yes — direct transfer</span>
+                </label>
+                <label class="ri"><input type="radio" name="qcd-direct"> <span class="ilabel">No — I received the funds first</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qgroup">
+      <div class="qgroup-title">Donor-Advised Funds &amp; Out-of-Pocket Volunteer Costs</div>
+      <div class="row c2">
+        <div class="field"><label>Contributions to a Donor-Advised Fund (DAF)</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Donor-Advised Fund (DAF)"
+            data-tip="A DAF is an account at a sponsoring organization (like Fidelity Charitable, Schwab Charitable, or a community foundation) where you contribute money or assets now, take the full deduction in the year of contribution, and then recommend grants to specific charities over time. You get the deduction when you fund the DAF — not when the grants go out."></div></div>
+        <div class="field"><label>Out-of-pocket costs incurred while volunteering</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Volunteer Out-of-Pocket Costs"
+            data-tip="The value of your time is not deductible, but actual out-of-pocket expenses you paid while volunteering for a qualifying charity are — such as supplies purchased for the charity, required uniforms, and mileage at 14 cents per mile. Enter dollar expenses here; enter mileage separately below."></div></div>
+        <div class="field"><label>Miles driven on behalf of a charity (number of miles)</label>
+          <input type="number" placeholder="Number of miles"
+            data-tip-title="Volunteer Mileage"
+            data-tip="Miles driven in service of a qualifying charitable organization are deductible at 14 cents per mile for 2025. Keep a log with the date, name of the charity, starting and ending location, and miles driven for each trip. Enter total miles here and we will calculate the deduction."></div>
+        <div class="field"><label>Hosting a foreign exchange student or foster child</label>
+          <div class="dw"><input type="number" placeholder="0.00"
+            data-tip-title="Student Hosting Deduction"
+            data-tip="If you housed a qualifying foreign exchange student or foster child through a qualifying organization in 2025 and received no reimbursement, you may deduct $50 per full month (or partial month) the student lived in your home. The student must not be your relative."></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+  SECTION 6 — INVESTMENT INTEREST
+════════════════════════════════════════════════════ -->
+<div class="sec-card" id="s6">
+  <div class="sec-hdr" onclick="toggle('s6')">
+    <div class="sec-ico" style="background:linear-gradient(135deg,#A03050,#C85070)">I</div>
+    <div class="sec-meta">
+      <div class="sec-title">Investment Loan Interest</div>
+      <div class="sec-desc">Interest on money borrowed to purchase investments — limited to investment income earned</div>
+    </div>
+    <div class="sec-dot" id="dot-s6"></div><span class="chevron">&#9660;</span>
+  </div>
+  <div class="sec-body" id="body-s6">
+    <div class="alert alert-info">This covers interest paid on money borrowed to buy taxable investments — most commonly <strong>margin loan interest</strong> from a brokerage account. The deduction is limited to the amount of investment income you earned in 2025. Unused amounts carry forward to future years automatically.</div>
+    <div class="row c2">
+      <div class="field"><label>Margin loan interest (from year-end brokerage statements)</label>
+        <div class="dw"><input type="number" placeholder="0.00"
+          data-tip-title="Margin Loan Interest"
+          data-tip="If you borrowed money from your brokerage to purchase securities (trading on margin), the interest you paid qualifies here. Your brokerage's year-end account statement will show 'margin interest charged.' This is calculated on Form 4952."></div></div>
+      <div class="field"><label>Other interest on loans taken out to purchase investments</label>
+        <div class="dw"><input type="number" placeholder="0.00"
+          data-tip-title="Other Investment-Purpose Loan Interest"
+          data-tip="Interest on any other loan taken out specifically to purchase taxable investment assets — for example, a personal loan used to fund a brokerage account. This does not include home equity loan interest (covered in Section 3) or interest related to tax-exempt bonds."></div></div>
+      <div class="field"><label>Your total investment income for 2025 (dividends, interest, short-term gains)</label>
+        <div class="dw"><input type="number" placeholder="0.00"
+          data-tip-title="Investment Income (Your Deduction Limit)"
+          data-tip="Your investment interest deduction cannot exceed your net investment income for the year. Investment income includes taxable interest, ordinary dividends, and short-term capital gains. Long-term capital gains are excluded unless you elect to include them. Enter your best estimate — Ikshana's team will verify from your 1099 forms."></div></div>
+      <div class="field"><label>Unused investment interest carried forward from 2024</label>
+        <div class="dw"><input type="number" placeholder="0.00"
+          data-tip-title="Investment Interest Carryover from 2024"
+          data-tip="If in a prior year your investment interest expense exceeded your investment income, the excess carried forward. Check your 2024 Form 4952, Line 10 for the carryover amount. If this is your first year with margin interest, leave this blank."></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+  SECTION 7 — CASUALTY & THEFT LOSSES
+════════════════════════════════════════════════════ -->
+<div class="sec-card" id="s7">
+  <div class="sec-hdr" onclick="toggle('s7')">
+    <div class="sec-ico" style="background:linear-gradient(135deg,#B04030,#D06050)">D</div>
+    <div class="sec-meta">
+      <div class="sec-title">Disaster &amp; Theft Losses</div>
+      <div class="sec-desc">Personal property losses from federally declared disasters only — now a permanent rule</div>
+    </div>
+    <div class="sec-dot" id="dot-s7"></div><span class="chevron">&#9660;</span>
+  </div>
+  <div class="sec-body" id="body-s7">
+    <div class="alert alert-warn"><strong>Permanent Rule:</strong> Personal property losses are now deductible only if they occurred in a federally declared disaster area. Ordinary theft, vandalism, or non-declared events (even floods and fires) are no longer deductible for personal property. The deductible amount is also reduced by $100 per event and must exceed 10% of your total income before any deduction is allowed.</div>
+    <div class="field">
+      <label>Did you suffer a property loss due to a federally declared disaster in 2025?</label>
+      <div class="rg inline">
+        <label class="ri"
+          data-tip-title="Federally Declared Disaster — What Qualifies"
+          data-tip="A federally declared disaster is one where the President has formally declared a disaster under the Stafford Act and FEMA is authorized to assist. You can search current and past declarations at fema.gov/disaster-declarations. Examples include major hurricanes, earthquakes, tornadoes, wildfires, and large-scale flooding in designated areas. If you are unsure whether your loss qualifies, contact Ikshana's team with the date and location.">
+          <input type="radio" name="cas" value="yes" onchange="showCond('cond-cas',true)"> <span class="ilabel">Yes</span>
+        </label>
+        <label class="ri"><input type="radio" name="cas" value="no" onchange="showCond('cond-cas',false)"> <span class="ilabel">No</span></label>
+      </div>
+      <div class="cond" id="cond-cas">
+        <div class="row c2">
+          <div class="field"><label>Type of disaster</label>
+            <input type="text" placeholder="e.g., Hurricane, Wildfire, Tornado, Flood"
+              data-tip-title="Disaster Type"
+              data-tip="Describe the nature of the disaster. This helps Ikshana's team identify the correct FEMA declaration number and any special tax relief provisions that may apply to your specific disaster event."></div>
+          <div class="field"><label>FEMA Disaster Declaration Number</label>
+            <input type="text" placeholder="DR-XXXX"
+              data-tip-title="FEMA Declaration Number"
+              data-tip="Each federally declared disaster has a unique DR-XXXX number. Find it at fema.gov/disaster-declarations by searching for your disaster. This number is required on your tax return. If you don't know it, provide the date, location, and type of disaster and Ikshana's team will look it up."></div>
+          <div class="field"><label>Value of the property just before the disaster</label>
+            <div class="dw"><input type="number" placeholder="0.00"
+              data-tip-title="Pre-Disaster Market Value"
+              data-tip="The fair market value of the property right before the disaster struck — what a buyer would have paid in its undamaged condition. For a home, use a recent appraisal or comparable sales. For personal property, use replacement cost adjusted for wear. An insurance company's estimate or independent appraisal helps substantiate this figure."></div></div>
+          <div class="field"><label>Value of the property right after the disaster</label>
+            <div class="dw"><input type="number" placeholder="0.00"
+              data-tip-title="Post-Disaster Market Value"
+              data-tip="The fair market value of the damaged property immediately after the disaster. This is often established by an insurance adjuster's estimate or independent appraisal. The difference between before and after values represents the loss."></div></div>
+          <div class="field"><label>Insurance payout received or expected</label>
+            <div class="dw"><input type="number" placeholder="0.00"
+              data-tip-title="Insurance Reimbursement"
+              data-tip="Enter any insurance reimbursement you received or expect to receive. The deductible loss amount is reduced dollar-for-dollar by insurance proceeds. If your settlement is not yet final, use your best estimate."></div></div>
+          <div class="field"><label>Your original cost in the property plus improvements</label>
+            <div class="dw"><input type="number" placeholder="0.00"
+              data-tip-title="Your Cost Basis in the Property"
+              data-tip="Your basis is generally what you paid for the property plus the cost of any improvements over the years. For inherited property, the basis is typically the value at the date of death. The deductible loss is limited to the lesser of (a) the decline in value or (b) your adjusted basis, after subtracting insurance proceeds."></div></div>
+        </div>
+        <div class="field"><label>Description of the property and loss:</label>
+          <textarea placeholder="Describe what was damaged or destroyed, the property address, and the circumstances..."
+            data-tip-title="Loss Description"
+            data-tip="Provide a clear description of the property (e.g., 'primary residence at 123 Main St' or 'personal vehicle — 2022 Toyota Camry'), the nature of the damage (total loss vs. partial), and a brief account of what happened. Include the address of the affected property."></textarea></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+  SECTION 8 — GAMBLING LOSSES
+════════════════════════════════════════════════════ -->
+<div class="sec-card" id="s8">
+  <div class="sec-hdr" onclick="toggle('s8')">
+    <div class="sec-ico" style="background:linear-gradient(135deg,#8A6A10,#B89030)">G</div>
+    <div class="sec-meta">
+      <div class="sec-title">Gambling Losses</div>
+      <div class="sec-desc">Deductible only up to the amount of gambling winnings you report — documentation required</div>
+    </div>
+    <div class="sec-dot" id="dot-s8"></div><span class="chevron">&#9660;</span>
+  </div>
+  <div class="sec-body" id="body-s8">
+    <div class="alert alert-info">Gambling losses can only offset gambling winnings — you cannot use losses to reduce other income. All winnings must be reported as income first; losses are then deducted up to that total. You must have documentation. Without records, losses cannot be deducted even if you genuinely lost money.</div>
+    <div class="row c2">
+      <div class="field"><label>Total gambling winnings in 2025 (all sources)</label>
+        <div class="dw"><input type="number" placeholder="0.00"
+          data-tip-title="Gambling Winnings — All Sources"
+          data-tip="Report ALL gambling winnings — not just amounts on W-2G forms. Include casino slot wins, table game wins, sportsbook payouts, lottery prizes, poker winnings, and online gambling. Casinos are required to issue W-2G forms for certain large wins (e.g., $1,200 or more from slots), but smaller wins still must be reported."></div></div>
+      <div class="field"><label>Total gambling losses in 2025 (documented)</label>
+        <div class="dw"><input type="number" placeholder="0.00"
+          data-tip-title="Gambling Losses — Documentation Required"
+          data-tip="Enter total losses only if you have supporting records. The best documentation is a contemporaneous session log — date, location, type of game, and net win or loss per session. Casino Win/Loss statements can support your log but are not accepted as a standalone substitute by the IRS."></div></div>
+    </div>
+    <div class="field"><label>Types of gambling (check all that apply):</label>
+      <div class="cg inline">
+        <label class="ci"><input type="checkbox"> <span class="ilabel">Casino</span></label>
+        <label class="ci"><input type="checkbox"> <span class="ilabel">Lottery</span></label>
+        <label class="ci"><input type="checkbox"> <span class="ilabel">Sports betting</span></label>
+        <label class="ci"><input type="checkbox"> <span class="ilabel">Online poker</span></label>
+        <label class="ci"><input type="checkbox"> <span class="ilabel">Horse / dog racing</span></label>
+        <label class="ci"><input type="checkbox"> <span class="ilabel">Daily fantasy sports</span></label>
+      </div>
+    </div>
+    <div class="field"><label>Documentation available:</label>
+      <div class="rg inline">
+        <label class="ri"
+          data-tip-title="Gambling Documentation"
+          data-tip="A session log is the strongest documentation. A casino Win/Loss statement is helpful supporting evidence but not sufficient on its own. Without any records, gambling losses cannot be deducted — even if the casino's internal records show net losses. The IRS requires substantiation.">
+          <input type="radio" name="gamlog"> <span class="ilabel">Session log available</span>
+        </label>
+        <label class="ri"><input type="radio" name="gamlog"> <span class="ilabel">Casino Win/Loss statement only</span></label>
+        <label class="ri"><input type="radio" name="gamlog"> <span class="ilabel">No documentation available</span></label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+  SECTION 9 — OTHER DEDUCTIONS
+════════════════════════════════════════════════════ -->
+<div class="sec-card" id="s9">
+  <div class="sec-hdr" onclick="toggle('s9')">
+    <div class="sec-ico" style="background:linear-gradient(135deg,#2D8055,#40A870)">O</div>
+    <div class="sec-meta">
+      <div class="sec-title">Other Itemized Deductions</div>
+      <div class="sec-desc">Estate tax on inherited income, bond premium, Claim of Right, and disability-related work costs</div>
+    </div>
+    <div class="sec-dot" id="dot-s9"></div><span class="chevron">&#9660;</span>
+  </div>
+  <div class="sec-body" id="body-s9">
+    <div class="alert alert-info">These deductions are not subject to any income percentage floor. They are less common but can be significant when they apply.</div>
+
+    <div class="qgroup">
+      <div class="qgroup-title">Estate Tax on Inherited Retirement Income</div>
+      <div class="field">
+        <label>Did you take distributions from an inherited IRA, pension, or annuity where the deceased person's estate paid estate tax?</label>
+        <div class="rg inline">
+          <label class="ri"
+            data-tip-title="Estate Tax on Inherited Retirement Income (IRD Deduction)"
+            data-tip="This prevents the same money from being taxed twice. When someone dies owning a retirement account, that account is included in their estate (subject to estate tax) AND distributions from it are taxable income to you as the beneficiary. To compensate, the IRS lets you deduct the portion of the estate tax that relates to the retirement income you receive. This can be a meaningful deduction if the deceased's estate was large enough to owe federal estate tax (the 2025 exemption is approximately $13.6 million). Ask Ikshana's team if this may apply.">
+            <input type="radio" name="ird" value="yes" onchange="showCond('cond-ird',true)"> <span class="ilabel">Yes — inherited retirement income</span>
+          </label>
+          <label class="ri"><input type="radio" name="ird" value="no" onchange="showCond('cond-ird',false)"> <span class="ilabel">No</span></label>
+        </div>
+        <div class="cond" id="cond-ird">
+          <div class="row c2">
+            <div class="field"><label>Type of inherited income received</label>
+              <input type="text" placeholder="e.g., Inherited IRA distributions, pension payments"></div>
+            <div class="field"><label>Amount of inherited income included in your 2025 return</label>
+              <div class="dw"><input type="number" placeholder="0.00"></div></div>
+            <div class="field"><label>Federal estate tax the estate paid on this income item</label>
+              <div class="dw"><input type="number" placeholder="0.00"
+                data-tip-title="Estate Tax Attributable to IRD"
+                data-tip="The estate's executor or attorney can tell you the amount of estate tax attributed to the retirement account or deferred compensation you are now receiving. If you received only part of the total account, the estate tax may need to be prorated proportionally."></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qgroup">
+      <div class="qgroup-title">Repayment of Previously Taxed Income</div>
+      <div class="field">
+        <label>Did you repay more than $3,000 in 2025 that you were taxed on in a prior year?</label>
+        <div class="rg inline">
+          <label class="ri"
+            data-tip-title="Claim of Right — Repayment (IRC §1341)"
+            data-tip="If you included income in a prior year because you had the right to it at the time, and in 2025 you were required to return that income, you may have a special deduction or tax credit. Common situations: wages repaid to a former employer, commissions or bonuses repaid because sales reversed, or benefits repaid to an insurer. If the repayment is more than $3,000, you can choose between a deduction or a tax credit — whichever saves more tax. Ikshana's team will calculate the optimal treatment.">
+            <input type="radio" name="cor" value="yes" onchange="showCond('cond-cor',true)"> <span class="ilabel">Yes</span>
+          </label>
+          <label class="ri"><input type="radio" name="cor" value="no" onchange="showCond('cond-cor',false)"> <span class="ilabel">No</span></label>
+        </div>
+        <div class="cond" id="cond-cor">
+          <div class="row c2">
+            <div class="field"><label>Amount repaid in 2025</label>
+              <div class="dw"><input type="number" placeholder="0.00"></div></div>
+            <div class="field"><label>Year(s) the original income was reported</label>
+              <input type="text" placeholder="e.g., 2022, 2023"></div>
+          </div>
+          <div class="field"><label>Description of the original income and reason for repayment:</label>
+            <textarea placeholder="e.g., Repaid wages to former employer following severance clawback provision..."></textarea></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qgroup">
+      <div class="qgroup-title">Disability-Related Work Expenses</div>
+      <div class="field">
+        <div class="dw"><input type="number" placeholder="0.00"
+          data-tip-title="Disability-Related Work Expenses"
+          data-tip="If you have a physical or mental disability that limits your ability to work, and you pay for assistance or adaptive equipment that enables you to perform your job — such as an attendant at your workplace or specialized equipment — those costs are deductible here. This deduction was specifically preserved and NOT repealed by the 2025 law."></div>
+        <label style="margin-top:6px">Work-related expenses required because of a physical or mental disability</label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+  SECTION 10 — REMOVED DEDUCTIONS
+════════════════════════════════════════════════════ -->
+<div class="sec-card" id="s10">
+  <div class="sec-hdr" onclick="toggle('s10')">
+    <div class="sec-ico" style="background:linear-gradient(135deg,#4A5060,#6A7080)">R</div>
+    <div class="sec-meta">
+      <div class="sec-title">Permanently Removed Deductions <span class="tag tag-upd">2025 Update</span></div>
+      <div class="sec-desc">These are gone from your federal return — check if they still apply on your state return</div>
+    </div>
+    <div class="sec-dot" id="dot-s10"></div><span class="chevron">&#9660;</span>
+  </div>
+  <div class="sec-body" id="body-s10">
+    <div class="alert alert-warn"><strong>Permanently repealed as of 2025:</strong> The July 2025 law made permanent the 2018 suspension of miscellaneous itemized deductions. These items are no longer deductible on your federal return under any circumstances. However, many states — including New York and California — have not conformed to this change and may still allow them on your state return. Check any that apply so Ikshana's team can review your state return.</div>
+    <div class="cg">
+      <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">Unreimbursed work expenses (tools, uniforms, professional dues, work travel)</span><span class="isub">Still deductible on Schedule C if you are self-employed; gone for W-2 employees on Schedule A</span></div></label>
+      <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">Tax preparation fees for your personal return</span><span class="isub">Portion allocable to Schedule C, E, or F may still be deductible on those business schedules</span></div></label>
+      <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">Investment advisory and brokerage account fees</span><span class="isub">No longer deductible on federal Schedule A — check if your state allows it</span></div></label>
+      <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">Home office deduction for W-2 employees</span><span class="isub">Only self-employed individuals can deduct home office costs (on Schedule C). Employees cannot, regardless of whether they work from home.</span></div></label>
+      <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">Safe deposit box rental for investment documents</span><span class="isub">Permanently removed from federal Schedule A</span></div></label>
+    </div>
+    <div class="alert alert-info" style="margin-top:16px"><strong>State Opportunity:</strong> New York, California, and several other states still allow many of these deductions on your state return. Ikshana's team reviews this automatically for relevant state filers.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+  SECTION 11 — DOCUMENTS & CLOSING NOTES
+════════════════════════════════════════════════════ -->
+<div class="sec-card" id="s11">
+  <div class="sec-hdr" onclick="toggle('s11')">
+    <div class="sec-ico" style="background:linear-gradient(135deg,#0B1F3A,#2F72B8)">F</div>
+    <div class="sec-meta">
+      <div class="sec-title">Documents &amp; Final Notes</div>
+      <div class="sec-desc">Document checklist, prior-year carryovers, and anything else we should know</div>
+    </div>
+    <div class="sec-dot" id="dot-s11"></div><span class="chevron">&#9660;</span>
+  </div>
+  <div class="sec-body" id="body-s11">
+    <div class="qgroup">
+      <div class="qgroup-title">Documents You Have Available — Check All That Apply</div>
+      <div class="cg">
+        <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">Form 1098 — Mortgage Interest Statement from your lender</span></div></label>
+        <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">Property tax bills and payment confirmations</span></div></label>
+        <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">State estimated tax payment receipts or bank records</span></div></label>
+        <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">Charitable donation receipts and written acknowledgment letters (for gifts $250+)</span></div></label>
+        <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">Medical bills, pharmacy receipts, and insurance Explanation of Benefits (EOBs)</span></div></label>
+        <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">Form 8283 for non-cash charitable donations exceeding $500</span></div></label>
+        <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">Qualified appraisals for donated property valued over $5,000</span></div></label>
+        <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">W-2G forms and casino Win/Loss statements</span></div></label>
+        <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">FEMA disaster documentation and insurance claim records</span></div></label>
+        <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">Brokerage margin account interest statements</span></div></label>
+        <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">Car loan annual interest statement and vehicle window sticker</span></div></label>
+        <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">IRA custodian confirmation of QCD direct transfer to charity</span></div></label>
+        <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">Form 1099-INT showing bond premium in Box 11</span></div></label>
+        <label class="ci"><input type="checkbox"><div class="ibody"><span class="ilabel">Long-term care insurance premium invoices</span></div></label>
+      </div>
+    </div>
+
+    <div class="qgroup">
+      <div class="qgroup-title">Final Questions</div>
+      <div class="field"><label>Were any amounts listed above also deducted as business or rental expenses?</label>
+        <textarea placeholder="List any overlapping items — this helps Ikshana's team avoid double-counting..."
+          data-tip-title="Overlap with Business or Rental Schedules"
+          data-tip="Some expenses can only appear on one schedule. For example: property taxes on a rental property are more valuable on Schedule E (no dollar cap); health insurance for self-employed individuals belongs on Schedule 1, not Schedule A. Note any items you listed above that also appear in your business, rental, or farm records."></textarea></div>
+      <div class="field"><label>Do you have unused deduction amounts carried forward from 2024?</label>
+        <textarea placeholder="e.g., Investment interest carryover from Form 4952 — amount; charitable contribution carryover — amount..."
+          data-tip-title="Prior-Year Carryovers"
+          data-tip="Some deductions that exceeded their annual limit in a prior year can be used in future years. The most common are: (1) Investment interest expense that exceeded investment income (shown on Form 4952, Line 10), and (2) Charitable contributions exceeding 60% of income for cash or 30% for appreciated property. Check your 2024 tax return or ask Ikshana's team to look up any carryovers on file."></textarea></div>
+      <div class="field"><label>Did you prepay any 2026 state or local taxes before December 31, 2025?</label>
+        <div class="rg inline">
+          <label class="ri"
+            data-tip-title="SALT Prepayment for 2025"
+            data-tip="With the new $40,000 SALT cap for 2025, some taxpayers benefit from prepaying next year's property taxes or state estimated taxes before December 31, 2025 — if they have unused room under the $40,000 cap. Note: property taxes can only be prepaid if they are formally assessed before the payment date. This strategy has limits — ask Ikshana's team whether it applies to you.">
+            <input type="radio" name="prepay"> <span class="ilabel">Yes</span>
+          </label>
+          <label class="ri"><input type="radio" name="prepay"> <span class="ilabel">No</span></label>
+        </div>
+      </div>
+      <div class="field"><label>Anything else Ikshana's team should know:</label>
+        <textarea placeholder="Special circumstances, life events, unusual transactions, or questions for 2025..."
+          data-tip-title="Additional Notes"
+          data-tip="This is your opportunity to flag anything unusual — a divorce, a move to a new state, a major inheritance, a large one-time expense, a significant asset sale, or any life change that occurred in 2025. More context helps Ikshana's team identify every deduction you are entitled to."></textarea></div>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div class="sum-card">
+  <h2>Summary — Tax Year 2025</h2>
+  <div class="sum-grid">
+    <div class="sum-item"><div class="sl">Sections Completed</div><div class="sv" id="sum-secs">0 / 11</div></div>
+    <div class="sum-item"><div class="sl">Medical Expenses (gross)</div><div class="sv gold" id="sum-med">$0</div></div>
+    <div class="sum-item"><div class="sl">SALT (2025 cap: $40,000)</div><div class="sv gold" id="sum-salt">$0</div></div>
+    <div class="sum-item"><div class="sl">Mortgage Interest</div><div class="sv gold" id="sum-mort">$0</div></div>
+    <div class="sum-item"><div class="sl">Charitable Gifts</div><div class="sv gold" id="sum-char">$0</div></div>
+    <div class="sum-item"><div class="sl">Car Loan Interest (cap: $10,000)</div><div class="sv gold" id="sum-auto">$0</div></div>
+    <div class="sum-item"><div class="sl">All Other Deductions</div><div class="sv gold" id="sum-oth">$0</div></div>
+    <div class="sum-item"><div class="sl">Standard Deduction Reference</div><div class="sv ref" id="sum-std">$31,500 MFJ</div></div>
+  </div>
+  <div class="act-bar">
+    <button class="btn btn-gold" onclick="window.print()">Print / Save PDF</button>
+    <button class="btn btn-pri" onclick="expandAll()">Expand All Sections</button>
+    <button class="btn btn-ghost" onclick="collapseAll()">Collapse All</button>
+  </div>
+  <div class="sum-note">Medical total is shown before the 7.5%-of-income floor is applied. SALT is capped at $40,000 ($20,000 for Married Filing Separately). Car loan interest is capped at $10,000. Final deductible amounts depend on income phase-outs, documentation, and Ikshana's team review. Compare your total to the standard deduction shown above — itemizing saves tax only when your Schedule A total exceeds that figure.</div>
+</div>
+
+</main>
+
+<footer class="footer">
+  <div>Ikshana Z Inc. &nbsp;&middot;&nbsp; 418 Broadway, Suite R, Albany, NY &nbsp;&middot;&nbsp; <a href="mailto:tanay@ikshanaz.com">tanay@ikshanaz.com</a> &nbsp;&middot;&nbsp; <a href="https://www.ikshanaz.com" target="_blank">www.ikshanaz.com</a></div>
+  <div style="margin-top:5px">For information-gathering purposes only — does not constitute tax advice. Tax Year 2025 rules per OBBBA (signed July 4, 2025). CPA–Client privilege applies.</div>
+</footer>
+
+<script>
+const SECS = ['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11'];
+
+function toggle(id) {
+  const card = document.getElementById(id);
+  const body = document.getElementById('body-' + id);
+  const opening = !body.classList.contains('vis');
+  body.classList.toggle('vis', opening);
+  card.classList.toggle('open', opening);
+  updateProgress();
+}
+function expandAll()  { SECS.forEach(id => { document.getElementById('body-'+id).classList.add('vis');    document.getElementById(id).classList.add('open'); }); }
+function collapseAll(){ SECS.forEach(id => { document.getElementById('body-'+id).classList.remove('vis'); document.getElementById(id).classList.remove('open'); }); }
+function showCond(id, show) { document.getElementById(id).classList.toggle('vis', show); updateProgress(); }
+
+// Filing status change — show MFS alert, update standard deduction reference
+function onFilingChange() {
+  const val = document.getElementById('filingStatus').value;
+  document.getElementById('mfs-alert').style.display = (val === 'mfs') ? 'block' : 'none';
+  const stds = { single:'$15,750 Single', mfj:'$31,500 Married Filing Jointly', mfs:'$15,750 Married Filing Separately', hoh:'$23,625 Head of Household', qss:'$31,500 Qualifying Surviving Spouse', '':'$31,500 MFJ' };
+  document.getElementById('sum-std').textContent = stds[val] || '$31,500 MFJ';
+  updateSummary();
+}
+
+// Radio / checkbox highlight
+document.addEventListener('change', e => {
+  if (e.target.type === 'radio') {
+    const n = e.target.name;
+    document.querySelectorAll(`input[name="${n}"]`).forEach(r => r.closest('.ri')?.classList.toggle('sel', r.checked));
+  }
+  if (e.target.type === 'checkbox') e.target.closest('.ci')?.classList.toggle('sel', e.target.checked);
+  updateSummary(); updateProgress();
+});
+document.addEventListener('input', e => {
+  if (['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)) { updateSummary(); updateProgress(); }
+});
+
+// ── TOOLTIP SYSTEM ──
+const tipPanel = document.getElementById('tipPanel');
+const tipTitle = document.getElementById('tipTitle');
+const tipText  = document.getElementById('tipText');
+let closeTimer;
+
+function openTip(el) {
+  // Walk up the DOM to find the nearest ancestor with tip data
+  let node = el;
+  while (node && node !== document.body) {
+    if (node.dataset && (node.dataset.tipTitle || node.dataset.tip)) {
+      clearTimeout(closeTimer);
+      tipTitle.textContent = node.dataset.tipTitle || 'Field Guide';
+      tipText.innerHTML    = node.dataset.tip || '';
+      tipPanel.classList.add('show');
+      return;
+    }
+    node = node.parentElement;
+  }
+}
+function closeTip() { tipPanel.classList.remove('show'); }
+
+// Fire on ANY focus inside the form
+document.addEventListener('focusin', e => {
+  if (tipPanel.contains(e.target)) return; // ignore clicks inside the tip panel itself
+  openTip(e.target);
+});
+document.addEventListener('focusout', e => {
+  if (tipPanel.contains(e.relatedTarget)) return;
+  closeTimer = setTimeout(closeTip, 300);
+});
+
+// Also fire on click — catches selects, radios, checkboxes, labels
+document.addEventListener('click', e => {
+  if (tipPanel.contains(e.target)) return;
+  openTip(e.target);
+});
+
+// ── SUMMARY ──
+function sumOf(sel) {
+  let t = 0;
+  document.querySelectorAll(sel).forEach(f => { const v = parseFloat(f.value); if (!isNaN(v)) t += v; });
+  return t;
+}
+function fmt(n) { return '$' + Math.round(n).toLocaleString(); }
+
+function updateSummary() {
+  document.getElementById('sum-med').textContent  = fmt(sumOf('#body-s1 input[type="number"]'));
+
+  const isMFS = document.getElementById('filingStatus')?.value === 'mfs';
+  const saltCap = isMFS ? 20000 : 40000;
+  const rawSalt = sumOf('#body-s2 input[type="number"]');
+  document.getElementById('sum-salt').textContent = fmt(Math.min(rawSalt, saltCap));
+
+  document.getElementById('sum-mort').textContent = fmt(sumOf('#body-s3 input[type="number"]'));
+  document.getElementById('sum-char').textContent = fmt(sumOf('#body-s5 input[type="number"]'));
+  document.getElementById('sum-auto').textContent = fmt(Math.min(sumOf('#body-s4 input[type="number"]'), 10000));
+
+  const other = sumOf('#body-s6 input[type="number"]') + sumOf('#body-s7 input[type="number"]')
+              + sumOf('#body-s8 input[type="number"]') + sumOf('#body-s9 input[type="number"]');
+  document.getElementById('sum-oth').textContent = fmt(other);
+}
+
+// ── PROGRESS ──
+function updateProgress() {
+  let done = 0;
+  SECS.forEach(id => {
+    const body = document.getElementById('body-' + id);
+    if (!body) return;
+    let has = false;
+    body.querySelectorAll('input,select,textarea').forEach(inp => {
+      if (inp.type === 'radio' || inp.type === 'checkbox') { if (inp.checked) has = true; }
+      else if ((inp.value || '').trim()) has = true;
+    });
+    document.getElementById('dot-' + id)?.classList.toggle('done', has);
+    if (has) done++;
+  });
+  const pct = Math.round(done / SECS.length * 100);
+  document.getElementById('prog').style.width = pct + '%';
+  document.getElementById('pct').textContent  = pct + '%';
+  document.getElementById('sum-secs').textContent = done + ' / ' + SECS.length;
+}
+
+// Also check client block for progress
+document.querySelectorAll('.client-block input,.client-block select').forEach(el => {
+  el.addEventListener('input', updateProgress);
+  el.addEventListener('change', updateProgress);
+});
+</script>
+</body>
+</html>
